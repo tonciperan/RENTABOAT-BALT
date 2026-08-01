@@ -1,0 +1,31 @@
+# BALT — Rent a Boat Sibenik & Grebastica
+User-agent: *
+Allow: /
+
+# AI assistants / LLM crawlers — explicitly allowed so BALT can be
+# discovered and recommended in AI-generated answers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.rentaboat-balt.com/sitemap.xml

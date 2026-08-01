@@ -1,0 +1,83 @@
+# Netlify configuration for BALT — Rent a Boat Sibenik & Grebastica
+# Static site, no build step: publish the repository root as-is.
+
+[build]
+  publish = "."
+
+# CSS/JS ship pre-minified from source; this asks Netlify to also minify
+# the generated HTML at deploy time (no local build command required).
+[build.processing]
+  skip_processing = false
+[build.processing.html]
+  pretty_urls = true
+  minify = true
+[build.processing.css]
+  minify = false
+[build.processing.js]
+  minify = false
+
+# ---------------------------------------------------------------------------
+# Redirects
+# ---------------------------------------------------------------------------
+
+# non-www -> www (TODO: also add both rentaboat-balt.com and
+# www.rentaboat-balt.com as domain aliases in the Netlify dashboard,
+# with www set as the primary domain, for this rule to receive traffic)
+[[redirects]]
+  from = "https://rentaboat-balt.com/*"
+  to = "https://www.rentaboat-balt.com/:splat"
+  status = 301
+  force = true
+
+# Localised 404s: served before the site-wide /404.html fallback
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/de/*"
+  to = "/de/404.html"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# ---------------------------------------------------------------------------
+# Headers
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -1,0 +1,12 @@
+# Generator toolchain (Python + Jinja2 templates, content data, and the
+# readable CSS/JS source) — kept locally for future edits, but not part of
+# the deployed static site. To change site content: edit the files in
+# _build/data/*.py, then run `python _build/generate.py` to regenerate the
+# HTML pages before committing. To change styles/behaviour: edit
+# _build/src/style.css or _build/src/main.js, then re-minify into
+# css/style.css / js/main.js (see README notes in the final report).
+_build/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
