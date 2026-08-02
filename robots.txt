@@ -1,8 +1,8 @@
-# BALT — Rent a Boat Sibenik & Grebastica
+# BALTT — Rent a Boat Sibenik & Grebastica
 User-agent: *
 Allow: /
 
-# AI assistants / LLM crawlers — explicitly allowed so BALT can be
+# AI assistants / LLM crawlers — explicitly allowed so BALTT can be
 # discovered and recommended in AI-generated answers.
 User-agent: GPTBot
 Allow: /
